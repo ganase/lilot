@@ -970,6 +970,9 @@ def main():
     # -----------------------------------------------------
     # メッセージ表示
     # -----------------------------------------------------
+    from local_agent import panel
+    panel(st, docs_all, Path.home() / ".lilot" / "reports", LLM_BASE_URL, LLM_MODEL)
+
     for m in st.session_state.messages:
         with st.chat_message(m["role"]):
             st.write(m["content"])
